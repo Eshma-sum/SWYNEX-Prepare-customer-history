@@ -77,11 +77,11 @@ Expected and observed results were recorded to verify the validation process.
 | `practice-data.csv` | Original supplied dataset |
 | `data-dictionary.csv` | Dataset field descriptions |
 | `validation-template.csv` | Supplied validation template |
-| `customer_history_preparation_cleaned.ipynb` | Jupyter Notebook containing the preparation workflow |
+| `customer_history_preparation.ipynb` | Jupyter Notebook containing the preparation workflow |
 | `practice-data-working-copy.csv` | Working copy of the original dataset |
-| `cleaned-customer-data.csv` | Prepared dataset |
-| `train-data.csv` | Training dataset |
-| `test-data.csv` | Testing dataset |
+| `customer-history-clean.csv` | Prepared dataset |
+| `customer-history-train.csv` | Training dataset |
+| `customer-history-test.csv` | Testing dataset |
 
 *Adjust the output filenames in this section if your notebook uses different names.*
 
