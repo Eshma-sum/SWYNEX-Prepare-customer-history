@@ -1,94 +1,90 @@
-# Task 01: Prepare Customer History
+# Customer History Preparation – Customer Churn Analysis
 
 ## Project Overview
 
-This project focuses on inspecting, validating, and preparing a synthetic customer dataset for further analysis.
+This project is part of Task 01 of the SWYNEX Technologies Data Science Internship.
 
-The dataset contains customer information, including tenure, monthly charges, support tickets, contract types, and churn status.
+The objective is to prepare a simulated customer churn dataset for further analysis by inspecting data quality, handling categorical variables, validating inputs, and preparing a train-test split.
 
-The main objective was to examine the customer records, validate data quality, split the dataset into training and testing groups, and encode categorical contract data without data leakage.
+The dataset is fictional and provided for practice purposes. It does not represent a real client engagement.
 
-## Input Files
+## Dataset Information
 
-- `practice-data.csv`: Original synthetic customer dataset used for this task.
-- `data-dictionary.csv`: Provides descriptions of the dataset columns and their meanings.
+The supplied dataset contains 160 records and 6 columns.
+
+| Column | Description |
+|---|---|
+| `customer_id` | Synthetic customer identifier |
+| `tenure_months` | Customer tenure in months |
+| `monthly_charge` | Monthly customer charge |
+| `tickets` | Number of support tickets |
+| `contract` | Contract type |
+| `churn` | Churn indicator (0 or 1) |
 
 ## Tools and Libraries
 
 - Python
-- Pandas: Data inspection, manipulation, and preparation.
-- NumPy: Handling missing values.
-- Scikit-learn: Group-based train-test splitting and one-hot encoding.
-- Matplotlib and Seaborn: Data visualization libraries imported during initial exploration.
+- Pandas
+- NumPy
+- Scikit-learn
+- Jupyter Notebook
 
-## Data Inspection and Validation
+## Workflow
 
-The original dataset contained 160 records and 6 columns.
+### 1. Data Inspection
 
-The following checks were performed:
+- Loaded the supplied practice dataset and data dictionary.
+- Examined dataset dimensions, column names, and data types.
+- Inspected missing values and duplicate records.
+- Investigated repeated customer identifiers.
 
-- Inspected dataset dimensions, column names, and data types.
-- Checked for missing values and duplicate records.
-- Examined customer ID distribution and repeated customer records.
-- Inspected numerical columns and contract categories.
-- Checked the distribution of churn values.
-- Created a validation function to detect missing values, invalid contract types, and invalid churn values.
+### 2. Data Preparation
 
-The dataset contained no missing values or exact duplicate records during the initial inspection.
+- Preserved `customer_id` as a string because it is an identifier rather than a numerical measurement.
+- Checked the categorical values in the `contract` column.
+- Prepared the dataset for categorical encoding.
+- Used OneHotEncoder to encode contract types.
 
-## Customer Grouping and Train-Test Split
+### 3. Train-Test Split
 
-The dataset contained 8 unique customer IDs, with 20 records for each customer.
+- Prepared training and testing datasets using GroupShuffleSplit.
+- Used `customer_id` as the grouping variable to prevent the same identifier from appearing in both datasets.
+- Checked the resulting row counts and customer ID overlap.
 
-A GroupShuffleSplit method from scikit-learn was used to divide the data into training and testing sets.
+### 4. Validation
 
-- Grouping column: `customer_id`
-- Test size: 25%
-- Random state: 42
-- Training records: 120
-- Testing records: 40
-- Training customers: 6
-- Testing customers: 2
+Implemented validation checks to test different input conditions:
 
-The split was performed by customer ID to ensure that records belonging to the same customer did not appear in both datasets.
+- Normal dataset.
+- Empty dataset.
+- Dataset containing missing values.
+- Dataset containing an invalid contract category.
 
-The overlap check confirmed that no customer IDs were shared between the training and testing sets.
-
-Since the dataset does not contain timestamps, the chronological order of customer records could not be established.
-
-## Categorical Encoding
-
-The `contract` column contained three categories:
-
-- Monthly
-- Annual
-- Quarterly
-
-One-hot encoding was applied using scikit-learn's OneHotEncoder.
-
-The encoder was fitted only on the training dataset and then used to transform the testing dataset to prevent data leakage.
-
-The original `contract` column was replaced with three binary columns:
-
-- `contract_Annual`
-- `contract_Monthly`
-- `contract_Quarterly`
-
-The `customer_id` column was retained for customer grouping and identification, while `churn` was retained as the target variable.
-
-## Output Files
-
-The following prepared datasets were generated:
-
-- `customer-history-train.csv`: Prepared training dataset containing 120 records.
-- `customer-history-test.csv`: Prepared testing dataset containing 40 records.
-
-Both datasets contain the encoded contract columns and retain the original customer and churn information.
+Expected and observed results were recorded to verify the validation process.
 
 ## Assumptions and Limitations
 
-- The provided dataset was treated as synthetic practice data.
-- Each customer ID was treated as a group when splitting the dataset.
-- No chronological order was assumed because the dataset does not contain timestamps.
-- The dataset contains only 8 unique customers, so the training and testing groups are limited in size.
-- The prepared datasets are intended for further analysis and modeling. No predictive model was trained as part of this task.
+- The supplied dataset is synthetic and intended for practice.
+- The data dictionary describes `customer_id` as a synthetic identifier but does not clarify the meaning of repeated IDs.
+- For the current split plan, records sharing the same identifier are kept together to avoid potential overlap between training and testing datasets.
+- This grouping decision is a working assumption, not confirmation that repeated records belong to the same real-world customer.
+- The project focuses on data preparation and validation, not churn prediction or model development.
+
+## Project Files
+
+| File | Description |
+|---|---|
+| `practice-data.csv` | Original supplied dataset |
+| `data-dictionary.csv` | Dataset field descriptions |
+| `validation-template.csv` | Supplied validation template |
+| `customer_history_preparation_cleaned.ipynb` | Jupyter Notebook containing the preparation workflow |
+| `practice-data-working-copy.csv` | Working copy of the original dataset |
+| `cleaned-customer-data.csv` | Prepared dataset |
+| `train-data.csv` | Training dataset |
+| `test-data.csv` | Testing dataset |
+
+*Adjust the output filenames in this section if your notebook uses different names.*
+
+## Expected Outcome
+
+A cleaned and validated dataset, separate training and testing files, a documented split plan, and evidence of validation tests.
